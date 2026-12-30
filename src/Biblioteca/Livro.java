@@ -16,7 +16,7 @@ public class Livro {
         if (autor == null || autor.isBlank()){
             throw new IllegalArgumentException("O nome do autor não pode ser vazio. ");
         }
-        if (ano > 2026){
+        if (ano > java.time.Year.now().getValue()){
             throw new IllegalArgumentException("o ano de publicação não pode ser maior que o atual. ");
         } else if (ano <= 0) {
             throw new IllegalArgumentException("o ano de publicação não pode ser menor ou igual a 0. ");

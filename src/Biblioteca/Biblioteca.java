@@ -44,7 +44,7 @@ public class Biblioteca {
             System.out.println("esse livro já está emprestado. ");
         }else {
             livro.emprestar();
-            System.out.println("livro: " + livro.getTitulo());
+            System.out.println("livro: " + livro.getTitulo() + " emprestado com sucesso. ");
 
 
         }
@@ -57,6 +57,7 @@ public class Biblioteca {
             System.out.println("livro já está disponível e não precisa ser devolvido");
         }else {
             livro.devolver();
+            System.out.println("Livro devolvido com sucesso!");
         }
     }
     public void removerLivro(int id){
@@ -66,7 +67,8 @@ public class Biblioteca {
         }else if (!livro.isDisponivel()) {
             System.out.println("Não é possível remover: este livro está emprestado.");
         }else {
-            this.livros.remove(livro);
+            livros.remove(livro);
+            System.out.println("Livro removido com sucesso!");
         }
 
 
@@ -83,7 +85,7 @@ public class Biblioteca {
                 emprestados++;
             }
         }
-        System.out.println("Total de livros: "+ livros.size() + "total de livros disponíveis: " + disponiveis + " | livros emprestados:"+emprestados );
+        System.out.println("Total de livros: "+ livros.size() + " total de livros disponíveis: " + disponiveis + " | livros emprestados:"+emprestados );
     }
 
 

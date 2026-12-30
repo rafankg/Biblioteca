@@ -1,29 +1,67 @@
 package Biblioteca;
 //Aplicacao- contato com o usuário (scanner, while)
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 
 public class Aplicacao {
     private static Scanner scanner = new Scanner(System.in);
     private static Biblioteca biblioteca = new Biblioteca();// conexão com a aplicação
 
+    public static int lerInt(Scanner scanner, String mensagem){
+        while (true ){
+            try {
+                System.out.print(mensagem);
+                int n1 = scanner.nextInt();
+                scanner.nextLine();
+                return n1;
+            } catch (InputMismatchException e){
+                System.out.println("Digite um número válido. ");
+                scanner.nextLine();
+            }
+        }
+    }
+    public static int intPositivo (Scanner scanner, String mensagem){
+        int entrada = lerInt(scanner, mensagem);
+        while (entrada <= 0){
+            System.out.println("O valor digitado precisa ser maior que zero. Tente novamente. ");
+            entrada = lerInt(scanner,mensagem);
+
+
+
+
+        } return entrada;
+    }
+
+
 
 
 
     public static void cadastrarLivros(){
-        System.out.println("Digite o título do livro: ");
+        System.out.print("Digite o título do livro: ");
         String nomeLivro = scanner.nextLine();
+        while (nomeLivro.isBlank()){
+            System.out.println("O nome do livro não pode ser vazio.");
+            System.out.print("Digite o título do livro: ");
+            nomeLivro = scanner.nextLine();
+        }
 
 
-        System.out.println("Digite o nome do autor do livro: ");
+        System.out.print("Digite o nome do autor do livro: ");
         String autorLivro = scanner.nextLine();
+        while (autorLivro.isBlank()){
+            System.out.println("O nome do autor não pode ser vazio.");
+            System.out.print("Digite o nome do autor do livro: ");
+            autorLivro = scanner.nextLine();
+        }
 
-
-        System.out.println("Digite o ano de publicação do livro: ");
-        int anoLivro =scanner.nextInt();
-        scanner.nextLine();
-        biblioteca.cadastrar(nomeLivro, autorLivro, anoLivro);
-        System.out.println("Livro cadastrado com sucesso!");
+        int anoLivro =intPositivo(scanner, "Digite o ano de publicação do livro: ");
+        try {
+            biblioteca.cadastrar(nomeLivro, autorLivro, anoLivro);
+            System.out.println("Livro cadastrado com sucesso!");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
 
 
     }
@@ -43,9 +81,7 @@ public class Aplicacao {
             System.out.println("9 - Sair");
 
 
-            System.out.println("digite a opção desejada: ");
-            opcao = scanner.nextInt();
-            scanner.nextLine();
+            opcao = intPositivo(scanner, "digite a opção desejada: ");
 
 
             switch (opcao){
@@ -56,7 +92,7 @@ public class Aplicacao {
                 case 2:{
                     if (biblioteca.listarLivros().isEmpty()){
                         System.out.println("a lista está vazia. ");
-                        return;
+                        break;
                     }else {
                         for (Livro livro : biblioteca.listarLivros()){
                             System.out.println(livro);
@@ -65,9 +101,7 @@ public class Aplicacao {
                     break;
                 }
                 case 3:{
-                    System.out.println("digite o ID do livro que deseja buscar: ");
-                    int id = scanner.nextInt();
-                    scanner.nextLine();
+                    int id = intPositivo(scanner,"digite o ID do livro que deseja buscar: " );
                     Livro livroEncontrado = biblioteca.buscarId(id);
                     if (livroEncontrado == null){
                         System.out.println("livro com o ID: "+ id + " não encontrado.");
@@ -77,32 +111,24 @@ public class Aplicacao {
                     break;
                 }
                 case 4:{
-                    System.out.println("digite o ID do livro que deseja: ");
-                    int id = scanner.nextInt();
-                    scanner.nextLine();
+                    int id = intPositivo(scanner,"digite o ID do livro que deseja buscar: " );
                     biblioteca.consultarDisponibilidade(id);
 
 
                     break;
                 }
                 case 5:{
-                    System.out.println("digite o ID do livro que deseja: ");
-                    int id = scanner.nextInt();
-                    scanner.nextLine();
+                    int id = intPositivo(scanner,"digite o ID do livro que deseja emprestar: " );
                     biblioteca.emprestarLivro(id);
                     break;
                 }
                 case 6:{
-                    System.out.println("digite o ID do livro que deseja: ");
-                    int id = scanner.nextInt();
-                    scanner.nextLine();
+                    int id = intPositivo(scanner,"digite o ID do livro que deseja devolver: " );
                     biblioteca.devolverLivro(id);
                     break;
                 }
                 case 7:{
-                    System.out.println("digite o ID do livro que deseja: ");
-                    int id = scanner.nextInt();
-                    scanner.nextLine();
+                    int id = intPositivo(scanner,"digite o ID do livro que deseja remover: " );
                     biblioteca.removerLivro(id);
                     break;
                 }
