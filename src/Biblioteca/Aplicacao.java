@@ -1,6 +1,7 @@
 package Biblioteca;
 //Aplicacao- contato com o usuário (scanner, while)
 import java.util.Scanner;
+import java.util.List;
 import java.util.InputMismatchException;
 
 
@@ -32,15 +33,17 @@ public class Aplicacao {
 
         } return entrada;
     }
-    public static void ListarLivro(){
-        for (Livro livro : biblioteca.listarLivros()){
-            System.out.println(livro);
+    public static List<Livro> ListarLivro(){
+        if (biblioteca.listarLivros().isEmpty()){
+            System.out.println("Não há livros cadastrados.");
+            return null;
+        } else {
+            for (Livro livro : biblioteca.listarLivros()) {
+                System.out.println(livro);
+            }
+            return biblioteca.listarLivros();
         }
     }
-
-
-
-
 
     public static void cadastrarLivros(){
         System.out.print("Digite o título do livro: ");
@@ -74,16 +77,15 @@ public class Aplicacao {
 
     public static void main(String[] args) {
         int opcao = 0;
-        while (opcao != 9){
+        while (opcao != 8){
             System.out.println("1 - Cadastrar livros:");
             System.out.println("2 - Listar todos os livros");
-            System.out.println("3 - Buscar livro por ID");
-            System.out.println("4 - Consultar disponibilidade de um livro");
-            System.out.println("5 - Emprestar livro");
-            System.out.println("6 - Devolver livro");
-            System.out.println("7 - Remover livro");
-            System.out.println("8 -  Exibir relatório da biblioteca ");
-            System.out.println("9 - Sair");
+            System.out.println("3 - Consultar disponibilidade de um livro");
+            System.out.println("4 - Emprestar livro");
+            System.out.println("5 - Devolver livro");
+            System.out.println("6 - Remover livro");
+            System.out.println("7 - Exibir relatório da biblioteca ");
+            System.out.println("8 - Sair");
 
 
             opcao = intPositivo(scanner, "digite a opção desejada: ");
@@ -95,56 +97,47 @@ public class Aplicacao {
                     break;
                 }
                 case 2:{
-                    if (biblioteca.listarLivros().isEmpty()){
-                        System.out.println("a lista está vazia. ");
-                        break;
-                    }else {
-                        for (Livro livro : biblioteca.listarLivros()){
-                            System.out.println(livro);
-                        }
-                    }
+                    ListarLivro();
                     break;
                 }
+
                 case 3:{
-                    ListarLivro();
-                    int id = intPositivo(scanner,"digite o ID do livro que deseja buscar: " );
-                    Livro livroEncontrado = biblioteca.buscarId(id);
-                    if (livroEncontrado == null){
-                        System.out.println("livro com o ID: "+ id + " não encontrado.");
-                    }else {
-                        System.out.println(livroEncontrado);
+                    if (ListarLivro() == null){
+                        break;
                     }
-                    break;
-                }
-                case 4:{
-                    ListarLivro();
                     int id = intPositivo(scanner,"digite o ID do livro que deseja buscar: " );
                     biblioteca.consultarDisponibilidade(id);
                     break;
                 }
-                case 5:{
-                    ListarLivro();
+                case 4:{
+                    if (ListarLivro() == null){
+                        break;
+                    }
                     int id = intPositivo(scanner,"digite o ID do livro que deseja emprestar: " );
                     biblioteca.emprestarLivro(id);
                     break;
                 }
-                case 6:{
-                    ListarLivro();
+                case 5:{
+                    if (ListarLivro() == null){
+                        break;
+                    }
                     int id = intPositivo(scanner,"digite o ID do livro que deseja devolver: " );
                     biblioteca.devolverLivro(id);
                     break;
                 }
-                case 7:{
-                    ListarLivro();
+                case 6:{
+                    if (ListarLivro() == null){
+                        break;
+                    }
                     int id = intPositivo(scanner,"digite o ID do livro que deseja remover: " );
                     biblioteca.removerLivro(id);
                     break;
                 }
-                case 8:{
+                case 7:{
                     biblioteca.gerarRelatorio();
                     break;
                 }
-                case 9: {
+                case 8: {
                     System.out.println("Programa encerrado");
                     break;
                 }
