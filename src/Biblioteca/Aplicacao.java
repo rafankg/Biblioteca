@@ -33,7 +33,7 @@ public class Aplicacao {
 
         } return entrada;
     }
-    public static List<Livro> ListarLivro(){
+    public static List<Livro> listarLivro(){
         if (biblioteca.listarLivros().isEmpty()){
             System.out.println("Não há livros cadastrados.");
             return null;
@@ -97,20 +97,20 @@ public class Aplicacao {
                     break;
                 }
                 case 2:{
-                    ListarLivro();
+                    listarLivro();
                     break;
                 }
 
                 case 3:{
-                    if (ListarLivro() == null){
+                    if (listarLivro() == null){
                         break;
                     }
-                    int id = intPositivo(scanner,"digite o ID do livro que deseja buscar: " );
+                    int id = intPositivo(scanner,"digite o ID do livro que deseja consultar: " );
                     biblioteca.consultarDisponibilidade(id);
                     break;
                 }
                 case 4:{
-                    if (ListarLivro() == null){
+                    if (listarLivro() == null){
                         break;
                     }
                     int id = intPositivo(scanner,"digite o ID do livro que deseja emprestar: " );
@@ -118,7 +118,7 @@ public class Aplicacao {
                     break;
                 }
                 case 5:{
-                    if (ListarLivro() == null){
+                    if (listarLivro() == null){
                         break;
                     }
                     int id = intPositivo(scanner,"digite o ID do livro que deseja devolver: " );
@@ -126,7 +126,7 @@ public class Aplicacao {
                     break;
                 }
                 case 6:{
-                    if (ListarLivro() == null){
+                    if (listarLivro() == null){
                         break;
                     }
                     int id = intPositivo(scanner,"digite o ID do livro que deseja remover: " );
