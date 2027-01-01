@@ -32,6 +32,11 @@ public class Aplicacao {
 
         } return entrada;
     }
+    public static void ListarLivro(){
+        for (Livro livro : biblioteca.listarLivros()){
+            System.out.println(livro);
+        }
+    }
 
 
 
@@ -101,6 +106,7 @@ public class Aplicacao {
                     break;
                 }
                 case 3:{
+                    ListarLivro();
                     int id = intPositivo(scanner,"digite o ID do livro que deseja buscar: " );
                     Livro livroEncontrado = biblioteca.buscarId(id);
                     if (livroEncontrado == null){
@@ -111,23 +117,25 @@ public class Aplicacao {
                     break;
                 }
                 case 4:{
+                    ListarLivro();
                     int id = intPositivo(scanner,"digite o ID do livro que deseja buscar: " );
                     biblioteca.consultarDisponibilidade(id);
-
-
                     break;
                 }
                 case 5:{
+                    ListarLivro();
                     int id = intPositivo(scanner,"digite o ID do livro que deseja emprestar: " );
                     biblioteca.emprestarLivro(id);
                     break;
                 }
                 case 6:{
+                    ListarLivro();
                     int id = intPositivo(scanner,"digite o ID do livro que deseja devolver: " );
                     biblioteca.devolverLivro(id);
                     break;
                 }
                 case 7:{
+                    ListarLivro();
                     int id = intPositivo(scanner,"digite o ID do livro que deseja remover: " );
                     biblioteca.removerLivro(id);
                     break;
